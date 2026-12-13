@@ -70,14 +70,14 @@
   textarea{min-height:122px}
   .count{font-size:11px;color:var(--muted);margin-top:5px;text-align:right}
 
-  .themes{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+  .themes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
   .theme{
-    aspect-ratio:5/8;border-radius:4px;border:1.5px solid transparent;
+    aspect-ratio:5/8;border-radius:4px;border:1.5px solid transparent;min-width:0;
     cursor:pointer;position:relative;overflow:hidden;transition:.15s;background:#eceae4;
   }
   .theme:hover{transform:translateY(-1px)}
   .theme.on{border-color:var(--text);box-shadow:0 0 0 3px rgba(26,26,24,.08)}
-  .theme canvas{width:100%;height:100%;display:block}
+  .theme canvas{width:100%;height:100%;display:block;min-width:0}
 
   .swatches{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
   .sw{width:25px;height:25px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:.15s}
@@ -99,7 +99,7 @@
     white-space:nowrap;
   }
   .seg button.on{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-  .seg6{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
+  .seg6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
         background:var(--soft);border-radius:8px;padding:4px}
 
   .hint{
@@ -135,10 +135,25 @@
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
   @media (max-width:900px){
-    .app{grid-template-columns:1fr;grid-template-rows:56px auto 1fr;height:auto;min-height:100vh}
-    body{overflow:auto}
-    aside{border-right:none;border-bottom:1px solid var(--line);max-height:none}
-    .stage{min-height:70vh;padding:20px}
+    html,body{max-width:100%;overflow-x:hidden}
+    .app{display:block;height:auto;min-height:100vh}
+    body{overflow-y:auto;overflow-x:hidden}
+    header{flex-wrap:wrap;padding:10px 14px;gap:8px 10px;min-width:0}
+    .brand{flex:1 1 100%;min-width:0}
+    .brand span{display:none}
+    .top-actions{display:flex;flex:1 1 100%;flex-wrap:wrap;gap:8px;min-width:0}
+    .top-actions select{flex:1 1 118px;min-width:0;max-width:100%}
+    .top-actions .btn{flex:1 1 auto;white-space:nowrap}
+    aside{width:100%;max-width:100%;min-width:0;
+          border-right:none;border-bottom:1px solid var(--line);padding:14px 14px 30px}
+    .stage{min-height:64vh;padding:16px;min-width:0}
+  }
+  @media (max-width:520px){
+    .themes{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+    .seg6{grid-template-columns:repeat(3,minmax(0,1fr))}
+    textarea{min-height:104px}
+    header{padding:10px 12px}
+    aside{padding:12px 12px 28px}
   }
 </style>
 </head>
@@ -151,9 +166,9 @@
     </div>
     <div class="top-actions">
       <select id="size">
-        <option value="ebook">电子书 1600×2560</option>
-        <option value="paperback">平装 6×9 1800×2700</option>
-        <option value="square">方形 2000×2000</option>
+        <option value="ebook" title="1600×2560 px">电子书</option>
+        <option value="paperback" title="1800×2700 px">平装 6×9</option>
+        <option value="square" title="2000×2000 px">方形</option>
       </select>
       <select id="fmt">
         <option value="png">PNG</option>
