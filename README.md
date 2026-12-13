@@ -11,11 +11,10 @@
 
 ## 在线直接用
 
-👉 **https://YOUR-NAME.github.io/cover-studio/**
+👉 **https://cover-studio.github.io/cover-studio/**
 
-（把上面这行换成你自己的 GitHub Pages 地址，见文末部署说明）
-
-不用下载，不用注册。手机浏览器也能打开。
+不用下载，不用注册，不用登录。点开就能用，手机浏览器也能打开。
+数据不上传：所有渲染都在你自己的浏览器里完成，关掉网页什么都不留。
 
 ![十二套版式](screenshots/showcase.png)
 
@@ -60,7 +59,7 @@
 ## 本地使用
 
 ```bash
-git clone https://github.com/YOUR-NAME/cover-studio.git
+git clone https://github.com/Cover-Studio/cover-studio.git
 cd cover-studio
 ```
 
@@ -122,14 +121,14 @@ MIT。随便用，商用也行，改完不用署名。
 
 ---
 
-## 部署到 GitHub Pages（一次性，3 分钟）
+## 自己部署一份
 
-1. 注册 GitHub，验证邮箱
-2. 右上角 **+** → **New repository**，名字填 `cover-studio`，选 **Public**
-3. 上传本目录所有文件（网页端直接拖拽也行，不用装 git）
-4. **Settings** → 左侧 **Pages** → Source 选 **Deploy from a branch** → Branch 选 `main`、目录选 `/ (root)` → Save
-5. 等 1 到 2 分钟，刷新，页面顶部会出现你的地址：`https://你的用户名.github.io/cover-studio/`
+想改成自己的品牌、或者给团队内网用，fork 之后两分钟就能跑起来：
 
-把这个地址填回 README 第一行，就完成了。
+1. Fork 这个仓库
+2. **Settings** → 左侧 **Pages** → Source 选 **Deploy from a branch** → Branch 选 `main`、目录选 `/ (root)` → Save
+3. 等 1 到 2 分钟，地址是 `https://你的用户名.github.io/cover-studio/`
 
-> 仓库必须 Public，Pages 才免费。私有仓库的 Pages 要付费。
+没有构建步骤，没有依赖，没有 CI。仓库里有什么，线上就是什么。
+
+> 仓库必须 Public，Pages 才免费。
